@@ -67,4 +67,4 @@ Validation checks structure, checksum, and embedded PAN format. It does not conf
 
 ## Support
 
-[Sponsor this project on GitHub](https://github.com/sponsors/vjymisal0).
+[Sponsor this project on GitHub](https://github.com/sponsors/vjymisal0) or [buy me a coffee](https://buymeacoffee.com/vjymisal0).
