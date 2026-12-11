@@ -64,3 +64,7 @@ MIT
 ## Limitations
 
 Validation checks structure, checksum, and embedded PAN format. It does not confirm registration status or taxpayer ownership.
+
+## Support
+
+[Sponsor this project on GitHub](https://github.com/sponsors/vjymisal0).
