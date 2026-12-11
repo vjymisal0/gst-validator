@@ -1,11 +1,15 @@
 # gst-validator
 
+[![npm version](https://img.shields.io/npm/v/gst-validator.svg)](https://www.npmjs.com/package/gst-validator)
+[![npm downloads](https://img.shields.io/npm/dm/gst-validator.svg)](https://www.npmjs.com/package/gst-validator)
+[![CI](https://github.com/vjymisal0/gstin-validate/actions/workflows/ci.yml/badge.svg)](https://github.com/vjymisal0/gstin-validate/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
+Validate and parse Indian GSTIN numbers - real checksum verification, state-code lookup, and the embedded PAN, all offline.
+
 ## Module format
 
 This package supports both ESM and CommonJS. Use `import` or `require()` depending on your project.
-
-
-Validate and parse Indian GSTIN numbers - real checksum verification, state-code lookup, and the embedded PAN, all offline.
 
 ## Install
 
