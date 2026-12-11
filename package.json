@@ -1,6 +1,6 @@
 {
   "name": "gst-validator",
-  "version": "1.0.7",
+  "version": "1.0.8",
   "funding": [
     "https://github.com/sponsors/vjymisal0",
     "https://buymeacoffee.com/vjymisal0"
@@ -38,13 +38,17 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/vjymisal0/gstin-validate.git"
+    "url": "git+https://github.com/vjymisal0/gst-validator.git"
   },
-  "homepage": "https://github.com/vjymisal0/gstin-validate#readme",
+  "homepage": "https://github.com/vjymisal0/gst-validator#readme",
   "bugs": {
-    "url": "https://github.com/vjymisal0/gstin-validate/issues"
+    "url": "https://github.com/vjymisal0/gst-validator/issues"
   },
-  "author": "Vijay Misal <misalvijay153@gmail.com>",
+  "author": {
+    "name": "Vijay Misal",
+    "email": "misalvijay153@gmail.com",
+    "url": "https://github.com/vjymisal0"
+  },
   "license": "MIT",
   "dependencies": {
     "pan-card-validator": "1.0.4"
