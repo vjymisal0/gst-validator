@@ -61,13 +61,13 @@ This library checks, all offline:
 
 Like PAN validation, this confirms a GSTIN is *well-formed and internally consistent* - it cannot confirm the GSTIN is *actually registered*. That requires the [GST Network's own verification API](https://www.gst.gov.in/).
 
-## License
-
-MIT
-
 ## Limitations
 
 Validation checks structure, checksum, and embedded PAN format. It does not confirm registration status or taxpayer ownership.
+
+## License
+
+MIT
 
 ## Support
 
