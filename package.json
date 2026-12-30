@@ -1,6 +1,6 @@
 {
   "name": "gst-validator",
-  "version": "1.0.9",
+  "version": "1.1.0",
   "funding": [
     "https://github.com/sponsors/vjymisal0",
     "https://buymeacoffee.com/vjymisal0"
@@ -40,7 +40,7 @@
     "type": "git",
     "url": "git+https://github.com/vjymisal0/gst-validator.git"
   },
-  "homepage": "https://github.com/vjymisal0/gst-validator#readme",
+  "homepage": "https://gst-validator.vijaymisal.tech",
   "bugs": {
     "url": "https://github.com/vjymisal0/gst-validator/issues"
   },
@@ -51,7 +51,7 @@
   },
   "license": "MIT",
   "dependencies": {
-    "pan-card-validator": "1.0.8"
+    "pan-card-validator": "^1.1.0"
   },
   "engines": {
     "node": ">=18"

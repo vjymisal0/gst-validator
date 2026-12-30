@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.0
+
+- Stricter: a GSTIN with a non-English letter that turns into A-Z in capitals, such as the dotless i (`ı`), is now invalid. Before, `ı` was read as `I`.
+- `stateName` for state code 22 is now spelled `Chhattisgarh`, as in the [GST e-invoice state code list](https://einvoice1.gst.gov.in/Others/MasterCodes). Before, it was `Chattisgarh`. Update any code that compares this name.
+- Update pan-card-validator to 1.1.0, and accept later 1.x versions of it.
+- The README now says which registrations are not covered: those of tax deductors and collectors, those built on a TAN, UINs and non-resident IDs. It no longer says that the 14th character is always `Z`, or that every accepted state code is in use today.
+
 ## 1.0.9
 
 - Update pan-card-validator to 1.0.8.

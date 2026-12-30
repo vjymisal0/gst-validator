@@ -42,20 +42,20 @@ parseGstin('not-a-gstin'); // { valid: false }
 
 ## What this validates
 
-A GSTIN is 15 characters: `SSPPPPPPPPPPPCZC`
+A GSTIN is 15 characters: `SSPPPPPPPPPPEZC`
 
 | Position | Meaning |
 |---|---|
 | 1-2 | State code |
 | 3-12 | Embedded PAN |
-| 13 | Registration number for this PAN within the state |
-| 14 | Reserved, always `Z` |
+| 13 | Registration number for this PAN within the state: 1-9, then A-Z |
+| 14 | `Z` for regular taxpayers, the only value this library accepts |
 | 15 | Checksum digit (mod-36) |
 
 This library checks, all offline:
 
 - **Format**: matches the 15-character structure above
-- **State code**: must be a real, currently-assigned GST state/UT code (not just any two digits)
+- **State code**: must be a GST state/UT code from 01 to 38, or 97 (Other Territory). Codes 25 (Daman and Diu) and 28 (Andhra Pradesh before the split) are accepted too, because old records use them
 - **Checksum**: recomputes the mod-36 check digit and confirms it matches - this catches typos that a regex alone would miss
 - **Embedded PAN**: delegates to [`pan-card-validator`](https://www.npmjs.com/package/pan-card-validator) to confirm the embedded PAN has a valid structure and holder-category code
 
@@ -64,6 +64,14 @@ Like PAN validation, this confirms a GSTIN is *well-formed and internally consis
 ## Limitations
 
 Validation checks structure, checksum, and embedded PAN format. It does not confirm registration status or taxpayer ownership.
+
+It covers the regular taxpayer format only. These registrations are reported as invalid even when they are real:
+
+- GSTINs whose 14th character is not `Z`, as used for tax deductors (TDS) and tax collectors (TCS).
+- GSTINs built on a TAN instead of a PAN, which [rule 10 of the CGST Rules](https://taxinformation.cbic.gov.in/content/html/tax_repository/gst/rules/cgst_rules/active/chapter3/rule10_v1.00.html) allows.
+- UINs given to embassies and UN bodies, and the IDs of non-resident taxpayers.
+
+An invalid GSTIN gives `{ valid: false }` with no reason. Spaces and hyphens inside a GSTIN are not removed.
 
 ## License
 

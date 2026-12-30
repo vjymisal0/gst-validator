@@ -49,3 +49,22 @@ test('isValidGstin returns a plain boolean', () => {
   assert.equal(isValidGstin(VALID_GSTIN), true);
   assert.equal(isValidGstin('not-a-gstin'), false);
 });
+
+test('letters that only become A-Z in capitals are rejected', () => {
+  // Checksum-valid with the made-up PAN AAIPS0000S. toUpperCase turns dotless i into I and long s into S.
+  const gstin = '27AAIPS0000S1ZG';
+  assert.equal(isValidGstin(gstin), true);
+  assert.equal(isValidGstin(gstin.toLowerCase()), true);
+  assert.equal(isValidGstin(gstin.replace('I', '\u0131')), false);
+  assert.equal(isValidGstin(gstin.replace('S', '\u017f')), false);
+});
+
+test('state code 22 has the official spelling', () => {
+  assert.equal(parseGstin('22AAACX0000X1ZA').stateName, 'Chhattisgarh');
+});
+
+test('values that are not text are invalid and do not throw', () => {
+  for (const input of [null, undefined, 27, {}, [VALID_GSTIN], Symbol('gstin'), '']) {
+    assert.deepEqual(parseGstin(input), { valid: false });
+  }
+});

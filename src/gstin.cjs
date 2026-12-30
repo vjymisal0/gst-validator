@@ -1,11 +1,13 @@
 const { parsePan } = require('pan-card-validator');
 
 // Public spec: 2 state code + 10-char PAN + 1 entity number + 'Z' + 1 checksum.
-const GSTIN_PATTERN = /^([0-9]{2})([A-Z]{5}[0-9]{4}[A-Z])([1-9A-Z])(Z)([0-9A-Z])$/;
+// Matched before converting to capitals, because toUpperCase turns some other letters (such as dotless i) into A-Z.
+const GSTIN_PATTERN = /^([0-9]{2})([A-Z]{5}[0-9]{4}[A-Z])([1-9A-Z])(Z)([0-9A-Z])$/i;
 const CHECKSUM_CHARS = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ';
 
-// Published by the GST Network (as of 2026); code 97/99 reserved for
-// centralized/other jurisdictions not tied to a single state.
+// Names follow the State Codes list at https://einvoice1.gst.gov.in/Others/MasterCodes (read 2026-12-30).
+// 28 is Andhra Pradesh before Telangana was formed; it is kept for old records but is no longer on that list.
+// 96 and 99 (other countries) are not accepted: they do not carry a state.
 const STATE_CODES = {
   '01': 'Jammu and Kashmir',
   '02': 'Himachal Pradesh',
@@ -28,7 +30,7 @@ const STATE_CODES = {
   19: 'West Bengal',
   20: 'Jharkhand',
   21: 'Odisha',
-  22: 'Chattisgarh',
+  22: 'Chhattisgarh',
   23: 'Madhya Pradesh',
   24: 'Gujarat',
   25: 'Daman and Diu',
@@ -47,10 +49,6 @@ const STATE_CODES = {
   38: 'Ladakh',
   97: 'Other Territory',
 };
-
-function normalize(input) {
-  return typeof input === 'string' ? input.trim().toUpperCase() : '';
-}
 
 function computeChecksum(gstinBody) {
   let factor = 2;
@@ -85,14 +83,13 @@ function computeChecksum(gstinBody) {
  * }}
  */
 function parseGstin(input) {
-  const gstin = normalize(input);
-  const match = GSTIN_PATTERN.exec(gstin);
+  const match = typeof input === 'string' ? GSTIN_PATTERN.exec(input.trim()) : null;
 
   if (!match) {
     return { valid: false };
   }
 
-  const [, stateCode, pan, registrationNumber, , checkDigit] = match;
+  const [gstin, stateCode, pan, registrationNumber, , checkDigit] = match.map((part) => part.toUpperCase());
 
   if (!(stateCode in STATE_CODES)) {
     return { valid: false };
